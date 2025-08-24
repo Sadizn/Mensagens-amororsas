@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Amor Por Você 💖</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&family=Dancing+Script:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #ffeff7 0%, #ffe4f3 50%, #ffd6e7 100%);
+            min-height: 100vh;
+        }
+        
+        .romantic-font {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .cursive-font {
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .heart-pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .message-reveal {
+            animation: reveal 1.5s ease-out;
+        }
+        
+        @keyframes reveal {
+            0% { 
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+            100% { 
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e, #ff6b9d, #ff4d94);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: rgba(255, 105, 180, 0.4);
+            animation: float 8s ease-in-out infinite;
+            text-shadow: 0 2px 10px rgba(255, 105, 180, 0.3);
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg) scale(0.8); opacity: 0; }
+            10% { opacity: 1; transform: scale(1.2); }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg) scale(0.8); opacity: 0; }
+        }
+        
+        .romantic-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 182, 193, 0.3);
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.15);
+            transition: all 0.4s ease;
+        }
+        
+        .romantic-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(255, 105, 180, 0.25);
+        }
+        
+        .love-button {
+            background: linear-gradient(135deg, #ff6b9d, #ff4d94);
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+        }
+        
+        .love-button:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.4);
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #fff;
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+            box-shadow: 0 0 10px #fff, 0 0 20px #fff;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+    </style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden">
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts" id="hearts-container"></div>
+
+    <!-- Sparkles Container -->
+    <div id="sparkles-container" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <div class="container mx-auto px-4 py-8 max-w-4xl relative z-10">
+        <!-- Header with Romantic Title -->
+        <header class="text-center mb-12">
+            <div class="flex justify-center mb-6">
+                <div class="w-28 h-28 bg-gradient-to-r from-pink-400 to-red-400 rounded-full flex items-center justify-center heart-pulse relative">
+                    <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path>
+                    </svg>
+                    <div class="absolute inset-0 bg-pink-400 rounded-full opacity-0 animate-ping"></div>
+                </div>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold romantic-font gradient-text mb-4">
+                Para Você, Meu Amor
+            </h1>
+            <p class="text-gray-600 text-lg cursive-font text-xl">
+                Mensagens especiais todos os dias às 22h
+            </p>
+        </header>
+
+        <!-- Current Time Display (Discreet) -->
+        <div class="text-center mb-8">
+            <p class="text-gray-500 text-sm">Agora são <span id="current-time" class="font-semibold text-pink-600">--:--:--</span></p>
+            <p class="text-gray-400 text-xs">Próxima mensagem: <span id="next-message-time" class="text-pink-500">Carregando...</span></p>
+        </div>
+
+        <!-- Main Message Display Area -->
+        <div class="romantic-card rounded-3xl p-10 mb-12 text-center relative overflow-hidden">
+            <!-- Decorative corner hearts -->
+            <div class="absolute top-4 left-4 text-2xl text-pink-300">💖</div>
+            <div class="absolute top-4 right-4 text-2xl text-pink-300">💖</div>
+            <div class="absolute bottom-4 left-4 text-2xl text-pink-300">💖</div>
+            <div class="absolute bottom-4 right-4 text-2xl text-pink-300">💖</div>
+            
+            <h2 class="text-3xl font-semibold text-gray-800 romantic-font mb-8">
+                Mensagem do Coração 💌
+            </h2>
+            
+            <div id="todays-message" class="min-h-[200px] flex items-center justify-center">
+                <div class="text-center">
+                    <div class="text-6xl mb-6 text-pink-300">💝</div>
+                    <p class="text-gray-500 italic text-lg cursive-font">
+                        Aguardando a próxima mensagem especial às 22h...
+                    </p>
+                    <p class="text-sm text-gray-400 mt-4">
+                        O amor está sempre por perto 💖
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-8">
+                <button onclick="showRandomMessage()" class="love-button text-white px-8 py-4 rounded-full font-semibold text-lg cursor-pointer">
+                    💖 Ver Mensagem do Amor
+                </button>
+            </div>
+        </div>
+
+        <!-- Love Counter -->
+        <div class="romantic-card rounded-2xl p-6 text-center mb-8">
+            <h3 class="text-xl romantic-font text-gray-700 mb-4">Nosso Amor</h3>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <p class="text-3xl font-bold text-pink-600" id="days-together">0</p>
+                    <p class="text-gray-500 text-sm">Dias juntos</p>
+                </div>
+                <div>
+                    <p class="text-3xl font-bold text-pink-600" id="messages-sent">0</p>
+                    <p class="text-gray-500 text-sm">Mensagens enviadas</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Secret Love Notes -->
+        <div class="romantic-card rounded-2xl p-6 text-center">
+            <h3 class="text-xl romantic-font text-gray-700 mb-4">Pequenos Recados</h3>
+            <p class="text-gray-600 mb-4 cursive-font text-lg">
+                "Cada momento contigo é um tesouro precioso 💎"
+            </p>
+            <div class="flex justify-center space-x-2">
+                <span class="text-2xl">✨</span>
+                <span class="text-2xl">🌟</span>
+                <span class="text-2xl">💫</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer with Romantic Quote -->
+    <footer class="text-center py-8 text-gray-500 text-sm">
+        <p class="cursive-font text-lg text-pink-400 mb-2">"O amor é a melhor coisa que podemos ter"</p>
+        <p>Feito com 💖 especialmente para você</p>
+    </footer>
+
+    <script>
+        // Romantic messages collection
+        const romanticMessages = [
+            "Meu amor, você é a razão do meu sorriso todas as manhãs. Te amo mais do que as palavras podem expressar. Cada batida do meu coração tem o seu nome. 💖",
+            "Cada momento ao seu lado é um tesouro precioso. Você ilumina minha vida de uma maneira que ninguém mais consegue. És a estrela que guia meus dias. 🌟",
+            "Seu amor é como uma melodia suave que acalma minha alma. Obrigado por ser exatamente quem você é. Em você encontrei meu porto seguro. 🎶",
+            "Nos seus olhos encontrei meu lar, no seu abraço encontrei minha paz. Você é meu tudo, minha razão, meu amor eterno. 🏡",
+            "O mundo pode ser complicado, mas com você tudo fica simples e belo. Obrigado por ser minha âncora e minha inspiração. ⚓",
+            "Cada batida do meu coração sussurra seu nome. Você é o amor que eu sempre sonhei e nunca imaginei encontrar. 💓",
+            "Seu sorriso é meu raio de sol favorito, iluminando até os dias mais cinzentos. É a luz que me guia. ☀️",
+            "Amo a forma como você me faz sentir especial, mesmo nas pequenas coisas do dia a dia. Você é simplesmente incrível. ✨",
+            "Você não é apenas meu amor, é meu melhor amigo, meu confidente, meu porto seguro, meu tudo. 🤝",
+            "Cada dia ao seu lado é uma nova aventura cheia de amor, risadas e momentos inesquecíveis. Obrigado por essa jornada maravilhosa. 🚀",
+            "Seu amor transformou minha vida em cores que eu nem sabia que existiam. Você é minha paleta favorita. 🎨",
+            "Nos seus braços encontrei o lugar mais seguro do mundo. Obrigado por ser meu refúgio e minha força. 🛡️",
+            "Você é a melodia que embala meus sonhos e a poesia que preenche meus dias. Te amo infinitamente. 📝",
+            "Cada olhar seu me faz acreditar no amor verdadeiro. Você é a prova de que os sonhos se realizam. 👁️",
+            "Seu amor é como o ar que eu respiro - essencial, vital e sempre presente. Não consigo imaginar minha vida sem você. 💨"
+        ];
+
+        // Initialize the romantic experience
+        function initRomanticExperience() {
+            startClock();
+            startScheduler();
+            createFloatingHearts();
+            createSparkles();
+            updateLoveCounter();
+            
+            // Check if there's a message from today
+            checkForExistingMessage();
+        }
+
+        // Start romantic clock
+        function startClock() {
+            function updateClock() {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString('pt-BR');
+                document.getElementById('current-time').textContent = timeString;
+                
+                // Update next message time
+                updateNextMessageTime();
+            }
+            
+            updateClock();
+            setInterval(updateClock, 1000);
+        }
+
+        // Update next message time
+        function updateNextMessageTime() {
+            const now = new Date();
+            let nextMessageTime = new Date();
+            
+            if (now.getHours() >= 22) {
+                nextMessageTime.setDate(nextMessageTime.getDate() + 1);
+            }
+            
+            nextMessageTime.setHours(22, 0, 0, 0);
+            
+            const options = { 
+                weekday: 'long', 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            };
+            
+            document.getElementById('next-message-time').textContent = 
+                nextMessageTime.toLocaleDateString('pt-BR', options);
+        }
+
+        // Start message scheduler
+        function startScheduler() {
+            // Check every minute if it's time for the message
+            setInterval(checkForScheduledMessage, 60000);
+            updateNextMessageTime();
+        }
+
+        // Check if it's time for scheduled message
+        function checkForScheduledMessage() {
+            const now = new Date();
+            
+            if (now.getHours() === 22 && now.getMinutes() === 0) {
+                showRomanticMessage();
+                
+                // Create celebration effects
+                createHeartsExplosion();
+                showRomanticNotification();
+            }
+            
+            updateNextMessageTime();
+        }
+
+        // Show romantic message with beautiful animation
+        function showRomanticMessage() {
+            const randomMessage = romanticMessages[Math.floor(Math.random() * romanticMessages.length)];
+            
+            const messageContainer = document.getElementById('todays-message');
+            messageContainer.innerHTML = `
+                <div class="text-center message-reveal">
+                    <div class="text-6xl mb-6 heart-pulse">💌</div>
+                    <p class="text-xl text-gray-800 romantic-font leading-relaxed px-4">
+                        ${randomMessage}
+                    </p>
+                    <p class="text-sm text-gray-500 mt-6 cursive-font">
+                        Com todo meu amor, em ${new Date().toLocaleDateString('pt-BR')} 💖
+                    </p>
+                </div>
+            `;
+            
+            // Save last message time and update counter
+            localStorage.setItem('lastRomanticMessage', new Date().toISOString());
+            updateLoveCounter();
+            
+            // Romantic effects
+            createHeartsExplosion();
+            playRomanticSound();
+        }
+
+        // Show random message (for the button)
+        function showRandomMessage() {
+            const randomMessage = romanticMessages[Math.floor(Math.random() * romanticMessages.length)];
+            
+            const messageContainer = document.getElementById('todays-message');
+            messageContainer.innerHTML = `
+                <div class="text-center message-reveal">
+                    <div class="text-6xl mb-6 heart-pulse">💝</div>
+                    <p class="text-xl text-gray-800 romantic-font leading-relaxed px-4">
+                        ${randomMessage}
+                    </p>
+                    <p class="text-sm text-gray-500 mt-6 cursive-font">
+                        Um extra do meu coração para você 💕
+                    </p>
+                </div>
+            `;
+            
+            // Add sparkle effect
+            createButtonSparkles();
+        }
+
+        // Check for existing message from today
+        function checkForExistingMessage() {
+            const lastMessageTime = localStorage.getItem('lastRomanticMessage');
+            if (lastMessageTime) {
+                const lastDate = new Date(lastMessageTime);
+                const today = new Date();
+                
+                if (lastDate.toDateString() === today.toDateString()) {
+                    const messageContainer = document.getElementById('todays-message');
+                    messageContainer.innerHTML = `
+                        <div class="text-center">
+                            <div class="text-6xl mb-6">💖</div>
+                            <p class="text-xl text-gray-800 romantic-font leading-relaxed">
+                                ${romanticMessages[0]}
+                            </p>
+                            <p class="text-sm text-gray-500 mt-6 cursive-font">
+                                Mensagem de hoje 💌
+                            </p>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // Update love counter
+        function updateLoveCounter() {
+            const firstVisit = localStorage.getItem('firstVisit') || new Date().toISOString();
+            const messagesCount = parseInt(localStorage.getItem('messagesCount') || '0');
+            
+            const firstDate = new Date(firstVisit);
+            const today = new Date();
+            const daysTogether = Math.floor((today - firstDate) / (1000 * 60 * 60 * 24));
+            
+            document.getElementById('days-together').textContent = daysTogether;
+            document.getElementById('messages-sent').textContent = messagesCount;
+        }
+
+        // Create floating hearts background
+        function createFloatingHearts() {
+            const container = document.getElementById('hearts-container');
+            const hearts = ['💖', '💕', '💓', '💗', '💘', '💝', '💞'];
+            
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 8 + 's';
+                heart.style.animationDuration = (6 + Math.random() * 6) + 's';
+                heart.style.fontSize = (20 + Math.random() * 16) + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        // Create sparkles effect
+        function createSparkles() {
+            const container = document.getElementById('sparkles-container');
+            for (let i = 0; i < 15; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 3 + 's';
+                sparkle.style.animationDuration = (1 + Math.random() * 2) + 's';
+                container.appendChild(sparkle);
+            }
+        }
+
+        // Create hearts explosion effect
+        function createHeartsExplosion() {
+            const container = document.getElementById('hearts-container');
+            const hearts = ['💖', '💕', '💓', '💗', '💘', '💝'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = '50%';
+                heart.style.top = '50%';
+                heart.style.fontSize = (24 + Math.random() * 20) + 'px';
+                heart.style.animation = `float ${4 + Math.random() * 2}s ease-out forwards`;
+                container.appendChild(heart);
+                
+                // Remove after animation
+                setTimeout(() => heart.remove(), 6000);
+            }
+        }
+
+        // Create button sparkles effect
+        function createButtonSparkles() {
+            const button = document.querySelector('.love-button');
+            for (let i = 0; i < 8; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDuration = (0.5 + Math.random() * 1) + 's';
+                button.appendChild(sparkle);
+                
+                // Remove after animation
+                setTimeout(() => sparkle.remove(), 2000);
+            }
+        }
+
+        // Play romantic sound (subtle)
+        function playRomanticSound() {
+            // Create a subtle bell-like sound using Web Audio API
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(784, audioContext.currentTime); // G5
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+                
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 1);
+            } catch (e) {
+                // Fallback silent if audio not supported
+            }
+        }
+
+        // Show romantic notification
+        function showRomanticNotification() {
+            // Create a beautiful notification element
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-8 right-8 bg-white border-l-4 border-pink-400 p-6 rounded-2xl shadow-xl z-50 transform transition-all duration-500 translate-x-full';
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <div class="text-3xl text-pink-400 mr-4">💌</div>
+                    <div>
+                        <p class="font-semibold text-gray-800">Nova Mensagem de Amor!</p>
+                        <p class="text-sm text-gray-600">Chegou uma mensagem especial para você</p>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+                notification.classList.add('translate-x-0');
+            }, 100);
+            
+            // Animate out and remove
+            setTimeout(() => {
+                notification.classList.remove('translate-x-0');
+                notification.classList.add('translate-x-full');
+                setTimeout(() => notification.remove(), 500);
+            }, 4000);
+        }
+
+        // Initialize when page loads
+        window.onload = function() {
+            initRomanticExperience();
+            
+            // Set first visit if not set
+            if (!localStorage.getItem('firstVisit')) {
+                localStorage.setItem('firstVisit', new Date().toISOString());
+            }
+            
+            // Initialize messages count
+            if (!localStorage.getItem('messagesCount')) {
+                localStorage.setItem('messagesCount', '0');
+            }
+        };
+    </script>
+</body>
